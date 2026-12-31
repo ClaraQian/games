@@ -6,8 +6,8 @@ const assets = {
     "sha256": "GmiEIlOpt+KE76j4xh5qrtTEpT6bEfUt1ZJIBgzfjSM="
   },
   "app.webmanifest": {
-    "size": 475,
-    "sha256": "AbVRNBqMb336r2oUE+3VDB3xdkGtmTFDwrepqIRbg7M="
+    "size": 488,
+    "sha256": "Yzf5ftvdt0oA55JA4paxXvqJ81WQMsHS18uVm0Wh4pw="
   },
   "icon-180.png": {
     "size": 2444,
@@ -56,7 +56,7 @@ const assets = {
 }
 const scope = self.registration.scope
 const prefix = 'arcade:' + scope + ':'
-const version = '04d5af3d28233600baa7'
+const version = 'e47263282989e10db2b8'
 const current = prefix + version
 const absolute = path => new URL(path, scope).href
 const files = new Map(Object.entries(assets).map(([path, file]) => [absolute(path), file]))

@@ -3,7 +3,7 @@
   "short_name": "Warline",
   "lang": "zh-CN",
   "description": "盐原关",
-  "id": "./",
+  "id": "/games/warline/",
   "scope": "./",
   "start_url": "./",
   "display": "standalone",

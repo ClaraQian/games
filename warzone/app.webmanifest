@@ -3,7 +3,7 @@
   "short_name": "Warzone",
   "lang": "zh-CN",
   "description": "装甲作战与空桥行动",
-  "id": "./",
+  "id": "/games/warzone/",
   "scope": "./",
   "start_url": "./",
   "display": "standalone",
