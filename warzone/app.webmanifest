@@ -1,0 +1,25 @@
+{
+  "name": "Warzone",
+  "short_name": "Warzone",
+  "lang": "zh-CN",
+  "description": "装甲作战与空桥行动",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#0a1c24",
+  "background_color": "#0a1c24",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

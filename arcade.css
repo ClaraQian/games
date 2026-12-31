@@ -1,0 +1,143 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #0c1723;
+  --ivory: #fff8e6;
+  --gutter: clamp(24px, 5.2vw, 112px);
+  --slant: clamp(62px, 8.6vw, 175px);
+  color-scheme: dark;
+  color: var(--ivory);
+  background: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column }
+h1, h2, p { margin: 0 }
+a { color: inherit; text-decoration: none; touch-action: manipulation }
+button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation }
+button, a { -webkit-tap-highlight-color: transparent }
+:focus-visible { outline: 3px solid #ffd98f; outline-offset: 4px }
+header, h1, button, .play { display: flex; align-items: center }
+header {
+  flex: none; justify-content: space-between;
+  padding: calc(14px + env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) 14px max(var(--gutter), env(safe-area-inset-left));
+}
+h1 {
+  font: italic 700 clamp(23px,2vw,33px)/1 "Avenir Next", "Helvetica Neue", sans-serif;
+  letter-spacing: -.035em; gap: 12px;
+}
+button { justify-content: center; min-height: 46px; min-width: 46px; padding: 0; gap: 9px; font-size: 16px; font-weight: 600 }
+button:hover, dialog a:hover { color: #ffcb79 }
+button svg, dialog svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+main {
+  display: grid; grid-template-columns: 1fr 1fr; flex: 1; min-height: 530px;
+  background: #fff1c7; isolation: isolate; overflow: hidden;
+}
+.game {
+  position: relative; isolation: isolate; display: flex; align-items: end;
+  background: var(--floor); padding: 0 var(--gutter) max(7.2vh, 42px, env(safe-area-inset-bottom));
+}
+.zone {
+  --floor: #07171f; --key: #ffcb71; --focus: 83% 30%;
+  margin-right: calc(var(--slant) / -2 + 2px);
+  clip-path: polygon(0 0,100% 0,calc(100% - var(--slant)) 100%,0 100%);
+  padding-right: calc(1.15 * var(--slant));
+}
+.line {
+  --floor: #201b2c; --key: #96ead5; --focus: 56% 30%;
+  margin-left: calc(var(--slant) / -2 + 2px);
+  clip-path: polygon(var(--slant) 0,100% 0,100% 100%,0 100%);
+  padding-left: calc(.72 * var(--slant) + var(--gutter));
+}
+.scene {
+  display: block; position: absolute; z-index: -2; inset: 0; width: 100%; height: 83%;
+  object-fit: cover; object-position: var(--focus);
+}
+.game::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, transparent 29%, color-mix(in srgb, var(--floor) 5%, transparent) 39%, var(--floor) 83%);
+}
+.caption { max-width: 100% }
+.caption h2 {
+  height: 1em; display: flex; align-items: center;
+  font: italic 700 clamp(74px, 7.6vw, 154px)/.99 Georgia, "Times New Roman", serif;
+  text-shadow: 0 3px 14px #0002; letter-spacing: -.062em;
+}
+.zone h2 img { width: min(32vw, 625px); height: auto; filter: drop-shadow(0 3px 14px #0002) }
+.caption p {
+  color: #fff6e6; text-shadow: 0 1px 8px #0007; line-height: 1.6; font-size: clamp(16px, 1.3vw, 23px);
+  margin: 8px 0 clamp(23px, 3.5vh, 52px);
+}
+.play {
+  width: fit-content; padding: 0 31px; min-height: clamp(54px, 4.2vw, 68px); gap: 11px; border-radius: 5px;
+  background: var(--key); color: var(--ink); font-size: clamp(17px, 1.28vw, 21px); font-weight: 700;
+}
+.play svg { fill: currentColor }
+.game:focus-visible { outline: none }
+.game:focus-visible .play { outline: 3px solid white; outline-offset: 5px }
+.game:active .play { transform: translateY(2px) }
+@media (hover: hover) {
+  .game:hover .play { background: var(--ivory) }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .scene { transition: transform .65s cubic-bezier(.18,.68,.3,1) }
+  .game:hover .scene { transform: scale(1.025) }
+  .play { transition: background-color .18s ease }
+}
+dialog {
+  background: #152538; color: inherit; width: min(450px, 92vw); border: 0; border-radius: 20px;
+  padding: 34px; font-size: 17px; line-height: 1.65;
+}
+dialog::backdrop { background: #030a12bd }
+dialog h2 { font-size: 24px }
+dialog form { position: absolute; top: 16px; right: 15px }
+dialog button { border-radius: 50% }
+dialog ol { margin: 23px 0; padding-left: 1.42em }
+dialog li { padding-left: .35em; margin-block: .9em }
+dialog li::marker { font-weight: 700; color: #ffcb71 }
+dialog li svg { display: inline; vertical-align: -.2em }
+dialog p { color: #bfd0dc; font-size: 15px }
+dialog a { font-weight: 700; text-decoration: underline; text-underline-offset: .17em; color: #96ead5 }
+@media (orientation: portrait), (max-width: 760px) {
+  header { padding-block: calc(9px + env(safe-area-inset-top)) 9px }
+  main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; min-height: 720px }
+  .game {
+    margin: 0; clip-path: none; padding: 26px var(--gutter);
+    justify-content: flex-start;
+  }
+  .zone { --focus: 83% 43%; border-bottom: 3px solid var(--ivory) }
+  .line { --focus: 53% 42%; padding-bottom: max(26px, env(safe-area-inset-bottom)) }
+  .scene { height: 100% }
+  .game::before {
+    background: linear-gradient(20deg, var(--floor) 2%, transparent 76%),
+                linear-gradient(90deg, #09152063, transparent 76%);
+  }
+  .caption h2 { font-size: clamp(61px, 10vw, 100px) }
+  .zone h2 img { width: clamp(244px, 43vw, 418px) }
+  .caption p { font-size: clamp(15px, 2.2vw, 19px); margin: 5px 0 20px }
+  .play { min-height: 48px; font-size: 16px; padding: 0 22px }
+}
+@media (max-width: 520px) {
+  :root { --gutter: 20px }
+  h1 { gap: 8px; font-size: 21px }
+  h1 img { width: 33px }
+  header button { font-size: 14px; gap: 6px }
+  header button svg { width: 19px }
+  main { min-height: 650px }
+  .game { padding-top: 20px; padding-bottom: max(20px,env(safe-area-inset-bottom)) }
+  .scene { height: 85% }
+  .game::before { background: linear-gradient(transparent 26%, var(--floor) 85%) }
+  .caption p { font-size: 14px; margin: 2px 0 14px }
+  .caption h2 { font-size: 52px }
+  .zone h2 img { width: 214px }
+  .play { min-height: 44px; gap: 6px; font-size: 15px; padding: 0 18px }
+  .play svg { width: 15px }
+  dialog { padding: 26px }
+}
+@media (min-width: 761px) and (orientation: landscape) and (max-height: 660px) {
+  header { padding-block: 6px }
+  main { min-height: 375px }
+  .game { padding-bottom: 25px }
+  .caption h2 { font-size: 64px }
+  .zone h2 img { width: min(29vw, 294px) }
+  .caption p { font-size: 15px; margin: 0 0 16px }
+  .play { min-height: 46px; font-size: 16px; padding: 0 24px }
+}

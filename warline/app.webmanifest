@@ -1,0 +1,25 @@
+{
+  "name": "Warline",
+  "short_name": "Warline",
+  "lang": "zh-CN",
+  "description": "盐原关",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#241e29",
+  "background_color": "#241e29",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
